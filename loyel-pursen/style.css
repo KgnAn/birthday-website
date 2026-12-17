@@ -1,0 +1,86 @@
+*{margin:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+body{min-height:100vh;overflow:hidden;color:#fff;background:linear-gradient(135deg,#1a0b2e,#3b1255,#7a1e48);perspective:1200px}
+.orb{position:fixed;border-radius:50%;filter:blur(80px);opacity:.5;animation:float 9s ease-in-out infinite alternate}
+.o1{width:320px;height:320px;background:#ff4d8d;top:-80px;left:-80px}
+.o2{width:380px;height:380px;background:#8a5cff;bottom:-120px;right:-80px;animation-delay:-3s}
+.o3{width:220px;height:220px;background:#ffb36b;top:40%;left:55%;animation-delay:-6s}
+@keyframes float{to{transform:translate(40px,-50px) scale(1.15)}}
+
+.glass{background:rgba(255,255,255,.12);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.3);border-radius:28px;box-shadow:0 30px 60px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.4)}
+.scene{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.scene.active{display:flex;animation:in .8s}
+@keyframes in{from{opacity:0;transform:translateZ(-200px) scale(.9)}}
+
+/* Balloon */
+.balloon{width:130px;height:160px;border-radius:50% 50% 48% 48%;background:radial-gradient(circle at 35% 30%,#ff9ec0,#e8185f 60%,#9b0d3f);box-shadow:0 20px 50px rgba(255,60,120,.5);position:relative;cursor:pointer;animation:bob 3s ease-in-out infinite}
+.balloon::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:120px;background:rgba(255,255,255,.6)}
+@keyframes bob{50%{transform:translateY(-25px) rotate(3deg)}}
+.balloon.pop{animation:pop .35s forwards}
+@keyframes pop{to{transform:scale(1.8);opacity:0}}
+.hint{margin-top:150px;opacity:.8;animation:blink 1.5s infinite}
+@keyframes blink{50%{opacity:.3}}
+
+/* Happy Birthday */
+.hb{position:absolute;text-align:center;opacity:0;pointer-events:none;transform:translateZ(-300px) scale(.6);transition:all 1.2s cubic-bezier(.2,1.4,.4,1)}
+.hb.show{opacity:1;transform:none}
+.hb h1{font-family:'Dancing Script',cursive;font-size:clamp(3rem,13vw,6rem);background:linear-gradient(90deg,#ffd1e3,#ff4d8d,#ffd1e3);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,80,140,.8))}
+.hb h2{font-family:'Dancing Script',cursive;font-size:2.4rem;margin:6px 0}
+.hb p{opacity:.9}
+
+/* Cards */
+.card{width:min(92vw,480px);padding:28px;text-align:center;transition:transform .15s}
+.card.big{width:min(94vw,640px)}
+.tag{font-size:.85rem;letter-spacing:2px;opacity:.8;margin-bottom:10px}
+h3{font-weight:500;font-size:1.3rem;margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:16px}
+.chip{padding:8px 18px;border-radius:20px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;cursor:pointer}
+.chip.wrong,.shake{animation:shake .4s;border-color:#ff5c7a}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+input,textarea{width:100%;padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.15);color:#fff;font-size:1rem;outline:none}
+input::placeholder,textarea::placeholder{color:rgba(255,255,255,.6)}
+textarea{height:300px;resize:none}
+.btn{margin-top:14px;padding:12px 28px;border:0;border-radius:24px;background:linear-gradient(135deg,#ff4d8d,#ff8a5c);color:#fff;font-size:1rem;cursor:pointer;box-shadow:0 10px 25px rgba(255,77,141,.5)}
+.msg{margin-top:12px;min-height:24px}
+.reveal{display:none;margin-top:16px}
+.reveal.show{display:block;animation:in 1s}
+.reveal img{width:100%;border-radius:20px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+
+/* Gallery */
+#sg{padding:0;justify-content:flex-start}
+#gallery{width:100%;height:100dvh;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none}
+#gallery::-webkit-scrollbar{display:none}
+.slide{height:100dvh;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
+.slide img{max-width:90vw;max-height:76vh;border-radius:26px;border:8px solid rgba(255,255,255,.22);box-shadow:0 30px 70px rgba(0,0,0,.5);animation:in .9s}
+.cnt{font-size:.9rem;opacity:.8;letter-spacing:2px}
+.scrollhint{position:fixed;bottom:18px;left:0;right:0;text-align:center;opacity:.7;animation:blink 1.5s infinite;pointer-events:none}
+
+/* Buttons */
+.round{position:fixed;width:56px;height:56px;border-radius:50%;color:#fff;font-size:24px;cursor:pointer;z-index:60}
+#music{top:16px;right:16px}
+#next{right:20px;top:50%;display:none;animation:pulse 1.4s infinite}
+#next.show{display:block}
+@keyframes pulse{50%{transform:translateX(8px);box-shadow:0 0 30px #ff4d8d}}
+
+/* Petals */
+.petal{position:fixed;border-radius:150% 0 150% 0;pointer-events:none;z-index:50;box-shadow:inset -2px -2px 5px rgba(0,0,0,.25)}
+/* Video + Happy Birthday Bachu */
+.reveal video{width:100%;border-radius:20px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.bday{display:none;margin-top:18px;line-height:1.2;font-family:'Dancing Script',cursive;font-size:clamp(2.4rem,11vw,3.6rem);background:linear-gradient(90deg,#ffd1e3,#ff4d8d,#ffd1e3);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(255,80,140,.8))}
+.bday.show{display:block;animation:in 1.2s}
+/* Shayari */
+.shayari{display:none;margin-top:18px;padding:18px;border-radius:20px;background:rgba(255,255,255,.12);white-space:pre-line;line-height:1.8;font-family:'Dancing Script',cursive;font-size:1.4rem}
+.shayari.show{display:block;animation:in 1s}
+.chip.sel{background:linear-gradient(135deg,#ff4d8d,#ff8a5c);border-color:transparent}
+/* Pyaar bhari baatein */
+.wtitle{font-family:'Dancing Script',cursive;font-size:clamp(2.6rem,11vw,4rem);margin-bottom:10px;background:linear-gradient(90deg,#ffd1e3,#ff4d8d,#ffd1e3);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(255,80,140,.8))}
+.wish{opacity:0;animation:fadeup 1s forwards;margin:16px 0;font-size:1.1rem;line-height:1.6}
+@keyframes fadeup{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+/* Gulaab */
+.rose{font-size:9rem;opacity:0;transform:scale(.1) rotate(-30deg);filter:drop-shadow(0 0 30px #ff2d6f)}
+.rose.open{animation:bloom 1.6s forwards}
+@keyframes bloom{40%{opacity:1;transform:scale(.8) rotate(0)}70%{opacity:1;transform:scale(1.5) rotate(8deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+.madam{text-align:center;line-height:1.2;font-family:'Dancing Script',cursive;font-size:clamp(2.8rem,13vw,5rem);margin-top:8px;opacity:0;transform:translateY(-90px) scale(.3);background:linear-gradient(90deg,#ffd1e3,#ff4d8d,#ffd1e3);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,80,140,.9));transition:all 1.4s cubic-bezier(.2,1.4,.4,1)}
+.madam.show{opacity:1;transform:none}
+.bye{margin-top:14px;font-size:1.2rem;opacity:0;transition:opacity 1.5s}
+.bye.show{opacity:.9}

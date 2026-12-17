@@ -1,0 +1,8 @@
+<h3>Music test</h3>
+<audio id="a" controls src="assets/music.mp3"></audio>
+<p id="r">Check ho raha hai...</p>
+<script>
+const a=document.getElementById('a'), r=document.getElementById('r');
+a.oncanplay=()=>r.textContent='✅ File sahi hai. Upar play dabake dekho.';
+a.onerror=()=>r.textContent='❌ Problem: code '+a.error.code+' (4 = file nahi mili ya format galat)';
+</script>

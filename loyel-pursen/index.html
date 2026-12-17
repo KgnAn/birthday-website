@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<div id="petals"></div>
+<audio id="bgm" loop></audio>
+<button class="glass round" id="music">🎵</button>
+<button class="glass round" id="next">➜</button>
+
+<!-- 0: Balloon -->
+<section class="scene active" id="s0">
+  <div class="balloon" id="balloon"></div>
+  <p class="hint" id="hint">Balloon pe click karo 🎈</p>
+  <div class="hb" id="hb">
+    <h1>Happy Birthday</h1>
+    <h2 id="name"></h2>
+    <p>Tum meri duniya ho 💖</p>
+  </div>
+</section>
+
+<!-- 1: Puzzle 1 -->
+<section class="scene" id="s1">
+  <div class="glass card tilt">
+    <p class="tag">Puzzle 1 💌</p>
+    <h3>Anish aapko pyaar se kya kehta hai?</h3>
+    <div class="chips" id="chips1"></div>
+    <input id="in1" placeholder="Dil se likho..." autocomplete="off">
+    <button class="btn" id="chk1">Check ✨</button>
+    <p class="msg" id="m1"></p>
+    <h1 class="bday" id="bd1">Happy Birthday Bachu 💖</h1>
+  </div>
+</section>
+
+<!-- 2: Puzzle 2 -->
+<section class="scene" id="s2">
+  <div class="glass card tilt">
+    <p class="tag">Puzzle 2 🐒</p>
+    <h3>Anish ko aap kya kehte ho?</h3>
+    <div class="chips" id="chips2"></div>
+    <p class="shayari" id="sh2"></p>
+  </div>
+</section>
+
+<!-- 3: Puzzle 3 -->
+<section class="scene" id="s3">
+  <div class="glass card tilt">
+    <p class="tag">Puzzle 3 💭</p>
+    <h3>Hamara breakup din mein kitni baar hota hai? 😜</h3>
+    <div class="chips" id="chips3"></div>
+    <input id="in3" placeholder="Soch ke likho..." autocomplete="off">
+    <button class="btn" id="chk3">Check ✨</button>
+    <p class="msg" id="m3"></p>
+  </div>
+</section>
+
+<!-- 4: Pyaar bhari baatein -->
+<section class="scene" id="sw">
+  <div class="glass card big">
+    <h1 class="wtitle">Happy Birthday 🎂</h1>
+    <div id="wishes"></div>
+  </div>
+</section>
+
+<!-- 5: Note -->
+<section class="scene" id="sn">
+  <div class="glass card big tilt">
+    <p class="tag">Ek chhota sa note 📝</p>
+    <textarea id="note" placeholder="Yahan apne dil ki baat likho..."></textarea>
+    <button class="btn" id="save">Save 💾</button>
+    <p class="msg" id="saved"></p>
+  </div>
+</section>
+
+<!-- 6: Last Puzzle -->
+<section class="scene" id="sf">
+  <div class="glass card tilt">
+    <p class="tag">Last Puzzle 🌹</p>
+    <h3>Aisi kaunsi cheez hai jo dil mein rehti hai, kabhi khatam nahi hoti, aur mere paas sirf tumhare liye hai? 💘</h3>
+    <div class="chips" id="chips4"></div>
+    <input id="in4" placeholder="Dil se likho..." autocomplete="off">
+    <button class="btn" id="chk4">Check ✨</button>
+    <p class="msg" id="m4"></p>
+  </div>
+</section>
+
+<!-- 7: Gulaab -->
+<section class="scene" id="sr">
+  <div class="rose" id="rose">🌹</div>
+  <h1 class="madam" id="madam">Happy Birthday<br>Madam Ji 🌹</h1>
+  <p class="bye" id="bye">Bye bye... Phir milte hain 💖</p>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
